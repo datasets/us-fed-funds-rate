@@ -1,0 +1,181 @@
+{
+  "name": "us-fed-funds-rate",
+  "title": "US Federal Funds Rate, Unemployment, Inflation and Recessions",
+  "description": "The Federal Reserve's policy interest rate (the effective federal funds rate) every month since July 1954, alongside US unemployment, consumer price inflation and the official recession dates. The Fed raised the rate from near zero to 5.3% between early 2022 and mid-2023, and unemployment never went above 4.2% through 2024: there has been no NBER-dated recession since (to November 2026).",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "path": "https://www.federalreserve.gov/disclaimer.htm",
+      "title": "Federal Reserve Board (H.15) and Bureau of Labor Statistics data: works of the US federal government, public domain; NBER recession dates reused with attribution"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Board of Governors of the Federal Reserve System, Federal funds effective rate (H.15), via FRED series FEDFUNDS",
+      "path": "https://fred.stlouisfed.org/series/FEDFUNDS"
+    },
+    {
+      "title": "US Bureau of Labor Statistics, Unemployment rate (Current Population Survey), via FRED series UNRATE",
+      "path": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    {
+      "title": "US Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers, seasonally adjusted, via FRED series CPIAUCSL",
+      "path": "https://fred.stlouisfed.org/series/CPIAUCSL"
+    },
+    {
+      "title": "National Bureau of Economic Research, US business cycle expansions and contractions (recession dates; the monthly flag is derived from this table)",
+      "path": "https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-13"
+  },
+  "resources": [
+    {
+      "name": "monthly",
+      "path": "data/monthly.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "First day of the month"
+          },
+          {
+            "name": "fed_funds_rate",
+            "type": "number",
+            "description": "Effective federal funds rate, monthly average, % a year"
+          },
+          {
+            "name": "unemployment_rate",
+            "type": "number",
+            "description": "Unemployment rate, seasonally adjusted, %; blank for October 2025, when the government shutdown stopped the survey"
+          },
+          {
+            "name": "cpi_inflation_pct",
+            "type": "number",
+            "description": "Consumer prices, % change on the same month a year earlier (calculated from the CPI-U index); blank where either month is missing"
+          },
+          {
+            "name": "recession",
+            "type": "integer",
+            "description": "1 if the month falls in an NBER-dated recession (from the month after the peak to the trough), else 0"
+          }
+        ],
+        "primaryKey": [
+          "date"
+        ]
+      }
+    },
+    {
+      "name": "recessions",
+      "path": "data/recessions.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "peak",
+            "type": "date",
+            "description": "Month of the business cycle peak"
+          },
+          {
+            "name": "trough",
+            "type": "date",
+            "description": "Month of the trough"
+          },
+          {
+            "name": "contraction_months",
+            "type": "integer",
+            "description": "Months from peak to trough"
+          }
+        ],
+        "primaryKey": [
+          "peak"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "fed-funds-rate",
+      "title": "The Fed raised rates faster in 2022–23 than at any time since 1981, and no recession followed",
+      "resources": [
+        "monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "datum.recession == 1 ? 20 : null",
+            "as": "rec"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#e5e7eb",
+              "width": {
+                "band": 1
+              }
+            },
+            "encoding": {
+              "x": {
+                "field": "date",
+                "type": "temporal",
+                "timeUnit": "yearmonth",
+                "axis": {
+                  "title": null,
+                  "format": "%Y"
+                }
+              },
+              "y": {
+                "field": "rec",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2,
+              "color": "#1d4ed8"
+            },
+            "encoding": {
+              "x": {
+                "field": "date",
+                "type": "temporal",
+                "timeUnit": "yearmonth"
+              },
+              "y": {
+                "field": "fed_funds_rate",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Federal funds rate, % (grey bars: recessions)"
+                }
+              }
+            }
+          }
+        ],
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "labelColor": "#555555",
+            "titleColor": "#555555",
+            "gridColor": "#e5e5e5"
+          }
+        }
+      }
+    }
+  ],
+  "status": "structured"
+}
