@@ -119,9 +119,9 @@
           {
             "mark": {
               "type": "bar",
-              "color": "#e5e7eb",
+              "color": "#cbd5e1",
               "width": {
-                "band": 1
+                "band": 1.2
               }
             },
             "encoding": {
@@ -131,7 +131,8 @@
                 "timeUnit": "yearmonth",
                 "axis": {
                   "title": null,
-                  "format": "%Y"
+                  "format": "%Y",
+                  "tickCount": 12
                 }
               },
               "y": {
