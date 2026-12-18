@@ -1,7 +1,7 @@
 {
   "name": "us-fed-funds-rate",
   "title": "US Federal Funds Rate, Unemployment, Inflation and Recessions",
-  "description": "The Federal Reserve's policy interest rate (the effective federal funds rate) every month since July 1954, alongside US unemployment, consumer price inflation and the official recession dates. The Fed raised the rate from near zero to 5.3% between early 2022 and mid-2023, and unemployment never went above 4.2% through 2024: there has been no NBER-dated recession since (to November 2026).",
+  "description": "The Fed raised its policy rate from near zero to 5.3% between early 2022 and mid-2023, and no recession followed: unemployment never went above 4.2% through 2024 and there has been no NBER-dated recession to November 2026. The effective federal funds rate every month since July 1954, alongside US unemployment, consumer price inflation and the official recession dates.",
   "licenses": [
     {
       "name": "US-PD",
@@ -118,17 +118,14 @@
         "layer": [
           {
             "mark": {
-              "type": "bar",
-              "color": "#cbd5e1",
-              "width": {
-                "band": 1.2
-              }
+              "type": "area",
+              "color": "#e5e7eb",
+              "interpolate": "step-after"
             },
             "encoding": {
               "x": {
                 "field": "date",
                 "type": "temporal",
-                "timeUnit": "yearmonth",
                 "axis": {
                   "title": null,
                   "format": "%Y",
@@ -145,19 +142,18 @@
             "mark": {
               "type": "line",
               "strokeWidth": 2,
-              "color": "#1d4ed8"
+              "color": "#111827"
             },
             "encoding": {
               "x": {
                 "field": "date",
-                "type": "temporal",
-                "timeUnit": "yearmonth"
+                "type": "temporal"
               },
               "y": {
                 "field": "fed_funds_rate",
                 "type": "quantitative",
                 "axis": {
-                  "title": "Federal funds rate, % (grey bars: recessions)"
+                  "title": "Federal funds rate, % (grey bands: recessions)"
                 }
               }
             }

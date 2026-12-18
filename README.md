@@ -1,4 +1,4 @@
-The Federal Reserve's policy interest rate every month since July 1954, with the US unemployment rate, consumer price inflation and the recession dates set by the National Bureau of Economic Research, plus a table of every US recession since 1857.
+The Fed raised its policy rate from near zero to 5.3% between early 2022 and mid-2023, and no recession followed: unemployment never went above 4.2% through 2024 and there has been no NBER-dated recession to November 2026. The Federal Reserve's policy interest rate every month since July 1954, with the US unemployment rate, consumer price inflation and the recession dates set by the National Bureau of Economic Research, plus a table of every US recession since 1857.
 
 ## What stands out
 
